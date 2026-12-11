@@ -107,10 +107,32 @@ public partial class MainWindow
         form.Text("parameter_one", "Первый параметр продукции");
         form.Text("parameter_two", "Второй параметр продукции");
         form.Text("stock_quantity", "Количество материала на складе");
+
+        var resultValue = Text("", bold: true);
+        resultValue.FontSize = 32;
+        resultValue.Foreground = Accent;
+
+        var resultCard = new Border
+        {
+            Background = Secondary,
+            Padding = new Thickness(16),
+            CornerRadius = new CornerRadius(8),
+            IsVisible = false,
+            Child = new StackPanel
+            {
+                Spacing = 4,
+                Children = { Text("Нужно закупить", bold: true), resultValue },
+            },
+        };
+
         form.Panel.Children.Add(Action("Рассчитать", async () =>
         {
+            resultCard.IsVisible = false;
             var quantity = await database.CalculateAsync(form.Values());
-            ShowNotice($"К закупке {quantity} ед.");
+            resultValue.Text = $"{quantity} ед.";
+            resultCard.IsVisible = true;
         }, primary: true));
+
+        form.Panel.Children.Add(resultCard);
     }
 }

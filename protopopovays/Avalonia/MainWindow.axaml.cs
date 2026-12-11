@@ -21,10 +21,9 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        var hasGabriola = FontManager.Current.SystemFonts.Any(font => font.Name == "Gabriola");
-        FontFamily = new FontFamily(hasGabriola ? "Gabriola" : "fonts:Inter#Inter");
-        if (!hasGabriola)
-            FontSize = 17;
+        var hasSegoeUi = FontManager.Current.SystemFonts.Any(font => font.Name == "Segoe UI");
+        FontFamily = new FontFamily(hasSegoeUi ? "Segoe UI" : "fonts:Inter#Inter");
+        FontSize = 17;
         Navigation.Children.Add(Action("Продукция", ShowCatalog));
         Navigation.Children.Add(Action("Разделы", ShowSections));
         Navigation.Children.Add(Action("Расчёт материала", ShowCalculator));
@@ -116,7 +115,7 @@ public partial class MainWindow : Window
         var server = form.Text("host", "Сервер", host, maxLength: 255);
         var serverPort = form.Text("port", "Порт", port, maxLength: 5);
         var login = form.Text("user", "Пользователь", user, maxLength: 128);
-        var password = form.Text("password", "Пароль", watermark: "Оставьте пустым, если пароля нет", password: true);
+        var password = form.Text("password", "Пароль", password: true);
         form.Panel.Children.Add(Action("Подключить", async () =>
         {
             host = server.Text ?? "";
