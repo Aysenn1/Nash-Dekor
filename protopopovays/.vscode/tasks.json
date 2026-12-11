@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Собрать «Наш декор»",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "Avalonia/NashDekor.csproj"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Запустить «Наш декор»",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "Avalonia/NashDekor.csproj"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

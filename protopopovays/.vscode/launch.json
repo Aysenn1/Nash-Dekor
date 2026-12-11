@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Наш декор",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Собрать «Наш декор»",
+      "program": "${workspaceFolder}/Avalonia/bin/Debug/net10.0/Наш декор.dll",
+      "cwd": "${workspaceFolder}",
+      "console": "internalConsole"
+    }
+  ]
+}
